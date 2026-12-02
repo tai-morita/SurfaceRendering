@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surface-rendering"
+version = "0.1.0"
+description = "Interactive surface rendering for 3D TIFF volumes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "tifffile>=2023.7.10",
+    "vtk>=9.2",
+    "PySide6>=6.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+surface-renderer = "surface_rendering.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
